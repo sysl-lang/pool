@@ -83,7 +83,7 @@ private val THREADS: [7]usize = [1, 2, 4, 6, 8, 12, 18]
 val out: []u32 = [0; N]
 val base = &out[0]
 
-print("threads  for_ms  fib_ms  spawn_ns  check")
+println("threads  for_ms  fib_ms  spawn_ns  check")
 
 for n in THREADS
     val p = Pool.new(n)
@@ -103,5 +103,5 @@ for n in THREADS
     if n == 1
         for k in 0..<3 do ts = best(ts, time_spawn(p))
 
-    print(f"$n%7d  ${tf / 1000}%6d  ${tb / 1000}%6d  ${if n == 1 then ts else 0}%8d  $check")
+    println(f"$n%7d  ${tf / 1000}%6d  ${tb / 1000}%6d  ${if n == 1 then ts else 0}%8d  $check")
     p.shutdown()

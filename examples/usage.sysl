@@ -9,7 +9,7 @@ fib(n: u64) -> u64
     h.join() + b
 
 val p = Pool.new()
-print(p.spawn(() -> fib(30)).join())
+println(p.spawn(() -> fib(30)).join())
 
 val squares = p.map_reduce(1..1000usize, 64, u64(0), (i) -> u64(i) * u64(i), (a, b) -> a + b)
-print(squares)
+println(squares)
